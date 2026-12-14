@@ -1,0 +1,196 @@
+-- listing properties --
+Delimiter=,
+Stage=production
+DataFileName=vehiclesHW4.txt
+LogFileName=HW4Output.txt
+
+===== Verifying Boat equals(), compareTo() and hashCode() =====
+boat1=Boat [boatLength=100, powerSource=GASOLINE] boat2=Boat [boatLength=100, powerSource=GASOLINE] boat3=Boat [boatLength=100, powerSource=FUELOIL]
+boat1.equals(boat2)=true compareTo=0 hashCodes -1367376269 -1367376269
+boat1.equals(boat3)=false compareTo=-2 hashCodes -1367376269 -2130214366
+
+===== Verifying Car equals(), compareTo() and hashCode() =====
+car1=Car [engineSize=4, powerSource=GASOLINE] car2=Car [engineSize=4, powerSource=GASOLINE] car3=Car [engineSize=6, powerSource=GASOLINE]
+car1.equals(car2)=true compareTo=0 hashCodes -1367376365 -1367376365
+car1.equals(car3)=false compareTo=-2 hashCodes -1367376365 -1367376363
+
+===== Verifying Plane equals(), compareTo() and hashCode() =====
+plane1=Plane [numSeat=180, powerSource=FUELOIL] plane2=Plane [numSeat=180, powerSource=FUELOIL] plane3=Plane [numSeat=180, powerSource=ELECTRICITY]
+plane1.equals(plane2)=true compareTo=0 hashCodes -2130214286 -2130214286
+plane1.equals(plane3)=false compareTo=3 hashCodes -2130214286 943795412
+
+===== Reading data file vehiclesHW4.txt (delimiter ',') =====
+Line 1: skipped (blank or comment)
+Line 2 [c,GASOLINE,4]: created Car [engineSize=4, powerSource=GASOLINE]
+Line 3 [c,FUELOIL,4]: created Car [engineSize=4, powerSource=FUELOIL]
+Line 4 [c,GASOLINE,5]: created Car [engineSize=5, powerSource=GASOLINE]
+Line 5 [b,GASOLINE,100]: created Boat [boatLength=100, powerSource=GASOLINE]
+Line 6 [b,GASOLINE,100]: created Boat [boatLength=100, powerSource=GASOLINE]
+Line 7 [b,FUELOIL,110]: created Boat [boatLength=110, powerSource=FUELOIL]
+Line 8: skipped (blank or comment)
+Line 9 [b,,]: field must not be empty
+Line 10 [d,FUELOIL,100]: unknown vehicle type: d
+Line 11 [c,FUELOIL,6]: created Car [engineSize=6, powerSource=FUELOIL]
+Line 12 [b,FUELOIL, 25]: created Boat [boatLength=25, powerSource=FUELOIL]
+Line 13 [c,DEISEL,6]: created Car [engineSize=6, powerSource=DEISEL]
+Line 14 [b,ELECTRICITY,300]: created Boat [boatLength=300, powerSource=ELECTRICITY]
+Line 15 [b,FUELOIL,300]: created Boat [boatLength=300, powerSource=FUELOIL]
+Line 16 [b,ELECTRICITY,330]: created Boat [boatLength=330, powerSource=ELECTRICITY]
+Line 17 [b,FUELOIL,300]: created Boat [boatLength=300, powerSource=FUELOIL]
+Line 18 [c,GASOLINE,9]: created Car [engineSize=9, powerSource=GASOLINE]
+Line 19 [c,GASOLINE,-98]: Engine size must be between 1 and 199: -98
+Line 20 [c,GASOLINE,20o]: invalid number: 20o
+Line 21 [c,GASOLINE]: expected 3 fields but found 2
+Line 22 [b,FUELOIL,81902]: Boat length must be between 1 and 1300: 81902
+Line 23 [c,ELECTRICITY,10]: created Car [engineSize=10, powerSource=ELECTRICITY]
+Line 24 [c,ELECTRICITY,11]: created Car [engineSize=11, powerSource=ELECTRICITY]
+Line 25 [c,DEISEL,10]: created Car [engineSize=10, powerSource=DEISEL]
+Line 26 [c,DEISEL,1]: created Car [engineSize=1, powerSource=DEISEL]
+Line 27 [c,FUELOIL,9]: created Car [engineSize=9, powerSource=FUELOIL]
+Line 28 [b,ELECTRICITY,42]: created Boat [boatLength=42, powerSource=ELECTRICITY]
+Line 29 [c,GASOLINE,4]: created Car [engineSize=4, powerSource=GASOLINE]
+Line 30: skipped (blank or comment)
+Line 31 [p,FUELOIL,180]: created Plane [numSeat=180, powerSource=FUELOIL]
+Line 32 [p,ELECTRICITY,4]: created Plane [numSeat=4, powerSource=ELECTRICITY]
+Line 33 [p,GASOLINE,2]: created Plane [numSeat=2, powerSource=GASOLINE]
+Line 34 [p,FUELOIL,180]: created Plane [numSeat=180, powerSource=FUELOIL]
+Line 35 [p,ELECTRICITY,180]: created Plane [numSeat=180, powerSource=ELECTRICITY]
+Line 36 [p,FUELOIL,350]: created Plane [numSeat=350, powerSource=FUELOIL]
+Line 37 [p,DEISEL,350]: created Plane [numSeat=350, powerSource=DEISEL]
+Line 38 [p,FUELOIL,853]: created Plane [numSeat=853, powerSource=FUELOIL]
+Line 39 [p,GASOLINE,0]: Number of seat must be between 1 and 1000: 0
+Line 40 [p,FUELOIL,1001]: Number of seat must be between 1 and 1000: 1001
+Line 41 [p,JETFUEL,100]: invalid power type: JETFUEL
+Line 42 [p,ELECTRICITY,abc]: invalid number: abc
+Line 43 [p,FUELOIL]: expected 3 fields but found 2
+Line 44 [p,ELECTRICITY, 9]: created Plane [numSeat=9, powerSource=ELECTRICITY]
+Valid objects created: 9 Boat, 12 Car, 9 Plane
+
+===== Populating Boat TreeSet (natural ordering: length, then powerSource) =====
+add(Boat [boatLength=100, powerSource=GASOLINE]) > added
+add(Boat [boatLength=100, powerSource=GASOLINE]) > NOT added (duplicate per ordering)
+add(Boat [boatLength=110, powerSource=FUELOIL]) > added
+add(Boat [boatLength=25, powerSource=FUELOIL]) > added
+add(Boat [boatLength=300, powerSource=ELECTRICITY]) > added
+add(Boat [boatLength=300, powerSource=FUELOIL]) > added
+add(Boat [boatLength=330, powerSource=ELECTRICITY]) > added
+add(Boat [boatLength=300, powerSource=FUELOIL]) > NOT added (duplicate per ordering)
+add(Boat [boatLength=42, powerSource=ELECTRICITY]) > added
+
+===== Boat TreeSet - ascending by length, then powerSource - 7 element(s) =====
+  Boat [boatLength=25, powerSource=FUELOIL]
+  Boat [boatLength=42, powerSource=ELECTRICITY]
+  Boat [boatLength=100, powerSource=GASOLINE]
+  Boat [boatLength=110, powerSource=FUELOIL]
+  Boat [boatLength=300, powerSource=ELECTRICITY]
+  Boat [boatLength=300, powerSource=FUELOIL]
+  Boat [boatLength=330, powerSource=ELECTRICITY]
+
+===== Populating Car TreeSet (natural ordering: engineSize, then powerSource) =====
+add(Car [engineSize=4, powerSource=GASOLINE]) > added
+add(Car [engineSize=4, powerSource=FUELOIL]) > added
+add(Car [engineSize=5, powerSource=GASOLINE]) > added
+add(Car [engineSize=6, powerSource=FUELOIL]) > added
+add(Car [engineSize=6, powerSource=DEISEL]) > added
+add(Car [engineSize=9, powerSource=GASOLINE]) > added
+add(Car [engineSize=10, powerSource=ELECTRICITY]) > added
+add(Car [engineSize=11, powerSource=ELECTRICITY]) > added
+add(Car [engineSize=10, powerSource=DEISEL]) > added
+add(Car [engineSize=1, powerSource=DEISEL]) > added
+add(Car [engineSize=9, powerSource=FUELOIL]) > added
+add(Car [engineSize=4, powerSource=GASOLINE]) > NOT added (duplicate per ordering)
+
+===== Car TreeSet - ascending by engineSize, then powerSource - 11 element(s) =====
+  Car [engineSize=1, powerSource=DEISEL]
+  Car [engineSize=4, powerSource=GASOLINE]
+  Car [engineSize=4, powerSource=FUELOIL]
+  Car [engineSize=5, powerSource=GASOLINE]
+  Car [engineSize=6, powerSource=DEISEL]
+  Car [engineSize=6, powerSource=FUELOIL]
+  Car [engineSize=9, powerSource=GASOLINE]
+  Car [engineSize=9, powerSource=FUELOIL]
+  Car [engineSize=10, powerSource=ELECTRICITY]
+  Car [engineSize=10, powerSource=DEISEL]
+  Car [engineSize=11, powerSource=ELECTRICITY]
+
+===== Populating Plane TreeSet (natural ordering: numSeat, then powerSource) =====
+add(Plane [numSeat=180, powerSource=FUELOIL]) > added
+add(Plane [numSeat=4, powerSource=ELECTRICITY]) > added
+add(Plane [numSeat=2, powerSource=GASOLINE]) > added
+add(Plane [numSeat=180, powerSource=FUELOIL]) > NOT added (duplicate per ordering)
+add(Plane [numSeat=180, powerSource=ELECTRICITY]) > added
+add(Plane [numSeat=350, powerSource=FUELOIL]) > added
+add(Plane [numSeat=350, powerSource=DEISEL]) > added
+add(Plane [numSeat=853, powerSource=FUELOIL]) > added
+add(Plane [numSeat=9, powerSource=ELECTRICITY]) > added
+
+===== Plane TreeSet - ascending by numSeat, then powerSource - 8 element(s) =====
+  Plane [numSeat=2, powerSource=GASOLINE]
+  Plane [numSeat=4, powerSource=ELECTRICITY]
+  Plane [numSeat=9, powerSource=ELECTRICITY]
+  Plane [numSeat=180, powerSource=ELECTRICITY]
+  Plane [numSeat=180, powerSource=FUELOIL]
+  Plane [numSeat=350, powerSource=DEISEL]
+  Plane [numSeat=350, powerSource=FUELOIL]
+  Plane [numSeat=853, powerSource=FUELOIL]
+
+===== Populating Car TreeSet (CarEngineSize comparator) =====
+add(Car [engineSize=4, powerSource=GASOLINE]) > added
+add(Car [engineSize=4, powerSource=FUELOIL]) > NOT added (duplicate per ordering)
+add(Car [engineSize=5, powerSource=GASOLINE]) > added
+add(Car [engineSize=6, powerSource=FUELOIL]) > added
+add(Car [engineSize=6, powerSource=DEISEL]) > NOT added (duplicate per ordering)
+add(Car [engineSize=9, powerSource=GASOLINE]) > added
+add(Car [engineSize=10, powerSource=ELECTRICITY]) > added
+add(Car [engineSize=11, powerSource=ELECTRICITY]) > added
+add(Car [engineSize=10, powerSource=DEISEL]) > NOT added (duplicate per ordering)
+add(Car [engineSize=1, powerSource=DEISEL]) > added
+add(Car [engineSize=9, powerSource=FUELOIL]) > NOT added (duplicate per ordering)
+add(Car [engineSize=4, powerSource=GASOLINE]) > NOT added (duplicate per ordering)
+
+===== Car TreeSet - descending by engineSize only (CarEngineSize) - 7 element(s) =====
+  Car [engineSize=11, powerSource=ELECTRICITY]
+  Car [engineSize=10, powerSource=ELECTRICITY]
+  Car [engineSize=9, powerSource=GASOLINE]
+  Car [engineSize=6, powerSource=FUELOIL]
+  Car [engineSize=5, powerSource=GASOLINE]
+  Car [engineSize=4, powerSource=GASOLINE]
+  Car [engineSize=1, powerSource=DEISEL]
+
+===== Populating Boat TreeSet (BoatLength comparator) =====
+add(Boat [boatLength=100, powerSource=GASOLINE]) > added
+add(Boat [boatLength=100, powerSource=GASOLINE]) > NOT added (duplicate per ordering)
+add(Boat [boatLength=110, powerSource=FUELOIL]) > added
+add(Boat [boatLength=25, powerSource=FUELOIL]) > added
+add(Boat [boatLength=300, powerSource=ELECTRICITY]) > added
+add(Boat [boatLength=300, powerSource=FUELOIL]) > NOT added (duplicate per ordering)
+add(Boat [boatLength=330, powerSource=ELECTRICITY]) > added
+add(Boat [boatLength=300, powerSource=FUELOIL]) > NOT added (duplicate per ordering)
+add(Boat [boatLength=42, powerSource=ELECTRICITY]) > added
+
+===== Boat TreeSet - descending by length only (BoatLength) - 6 element(s) =====
+  Boat [boatLength=330, powerSource=ELECTRICITY]
+  Boat [boatLength=300, powerSource=ELECTRICITY]
+  Boat [boatLength=110, powerSource=FUELOIL]
+  Boat [boatLength=100, powerSource=GASOLINE]
+  Boat [boatLength=42, powerSource=ELECTRICITY]
+  Boat [boatLength=25, powerSource=FUELOIL]
+
+===== Populating Plane TreeSet (PlaneNumSeat comparator) =====
+add(Plane [numSeat=180, powerSource=FUELOIL]) > added
+add(Plane [numSeat=4, powerSource=ELECTRICITY]) > added
+add(Plane [numSeat=2, powerSource=GASOLINE]) > added
+add(Plane [numSeat=180, powerSource=FUELOIL]) > NOT added (duplicate per ordering)
+add(Plane [numSeat=180, powerSource=ELECTRICITY]) > NOT added (duplicate per ordering)
+add(Plane [numSeat=350, powerSource=FUELOIL]) > added
+add(Plane [numSeat=350, powerSource=DEISEL]) > NOT added (duplicate per ordering)
+add(Plane [numSeat=853, powerSource=FUELOIL]) > added
+add(Plane [numSeat=9, powerSource=ELECTRICITY]) > added
+
+===== Plane TreeSet - descending by numSeat only (PlaneNumSeat) - 6 element(s) =====
+  Plane [numSeat=853, powerSource=FUELOIL]
+  Plane [numSeat=350, powerSource=FUELOIL]
+  Plane [numSeat=180, powerSource=FUELOIL]
+  Plane [numSeat=9, powerSource=ELECTRICITY]
+  Plane [numSeat=4, powerSource=ELECTRICITY]
+  Plane [numSeat=2, powerSource=GASOLINE]
